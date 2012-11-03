@@ -1,8 +1,8 @@
 ```javascript
-var simples = require('simples');
+var simpleS = require('simples');
 ```
 
-## New simples instance
+## New simpleS instance
 `simples(port)`
 
 port: number
