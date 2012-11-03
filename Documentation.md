@@ -117,7 +117,7 @@ server.notFound(function (request, response) {
 ```
 
 ### Request interface
-The first parameter provided in callbacks for routing request is an object that contains data about the current request. Example:
+The first parameter provided in callbacks for routing requests is an object that contains data about the current request. Example:
 ```javascript
 {
     connection: {
@@ -166,6 +166,66 @@ An array of strings that represents languages accepted by the client in the orde
 The HTTP method of the request
 #### url
 The url of the request split in components like href, path, pathname, query as object and query as string
+### Response interface
+The second parameter provided in callbacks for routing requests is a writable stream that defines the data sent to the client. It has next methods:
+#### .cookie(name, value, config)
+name: string
+
+value: string
+
+config: object
+
+Sets the cookies sent to the client, providing a name, a value and an object to configure the expiration time, to limit the domain and the path and to specify if the cookie is http only. Can be used multiple times, but before `.write()` method. Example:
+```javascript
+response.cookie('user', 'me', {
+    expires: new Date(new Date().valueOf() + 3600000), // or maxAge: 3600000
+    path: '/', // Default is the root of the server
+    domain: 'localhost', // Default is the domain of the server
+    httpOnly: false, // Default is true
+});
+```
+#### .download(filename)
+filename: string
+
+Redirects the client to download the provided path. Should not be used with other methods. Example:
+```javascript
+response.download('attachement.html');
+```
+#### .lang(language)
+language: string
+
+Sets the language of the response. Should be used before the `.write()` method. Example:
+```javascript
+response.lang('ro');
+```
+#### .redirect(path)
+path: string
+
+Redirects the client to the provided path. Should not be used with the other methods. Example:
+```javascript
+response.redirect('/index');
+```
+#### .type(type)
+type: string
+
+Sets the type of the content of the response. Should be used before the `.write()` method. Example:
+```javascript
+response.type('html');
+```
+#### .write(data)
+data: string or buffer
+
+Writes data to the response stream. Should be ended with `.end()` method. Example:
+```javascript
+response.write('Hello');
+```
+#### .end(data)
+data: string or empty
+
+If data is provided it calls the `.write()` method and ends the response. Example:
+```javascript
+response.end('world');
+```
 ## WebSocket
 ### WebSocket server
 `.ws(path, config, callback)`
