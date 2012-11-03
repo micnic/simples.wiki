@@ -178,7 +178,7 @@ config: object
 Sets the cookies sent to the client, providing a name, a value and an object to configure the expiration time, to limit the domain and the path and to specify if the cookie is http only. Can be used multiple times, but before `.write()` method. Example:
 ```javascript
 response.cookie('user', 'me', {
-    expires: new Date(new Date().valueOf() + 3600000), // or maxAge: 3600000
+    expires: new Date(new Date().valueOf() + 3600000), // or maxAge: 3600000, default is undefined
     path: '/', // Default is the root of the server
     domain: 'localhost', // Default is the domain of the server
     httpOnly: false, // Default is true
