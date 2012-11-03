@@ -227,7 +227,7 @@ If data is provided it calls the `.write()` method and ends the response. Exampl
 response.end('World');
 ```
 ## WebSocket
-### WebSocket server
+### WebSocket host
 `.ws(path, config, callback)`
 
 path: string
