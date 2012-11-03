@@ -1,11 +1,7 @@
-
-# Adding the module
-
 ```javascript
 var simples = require('simples');
 ```
 
-# Usage
 ## New simples instance
 `simples(port)`
 
