@@ -27,7 +27,7 @@ port: number
 
 callback: function(0)
 
-Start listening for requests on the provided port, if the server is already started, simpleS will restart the server and will listen for the new provided port.
+Start listening for requests on the provided port, if the server is already started, simpleS will restart the server and will listen on the new provided port.
 
 ```javascript
 server.start(80, function () {
@@ -115,6 +115,57 @@ server.notFound(function (request, response) {
     // Application logic
 });
 ```
+
+### Request interface
+The first parameter provided in callbacks for routing request is an object that contains data about the current request. Example:
+```javascript
+{
+    connection: {
+        ip: '127.0.0.1',
+        port: 50505
+    },
+    cookies: [{
+        name: 'user',
+        value: 'me'
+    }, {
+        name: 'pass',
+        value: 'password'
+    }],
+    headers: {
+        host: 'localhost',
+        'user-agent': 'myBrowser',
+        accept: 'text/html',
+        'accept-language': 'ro;q=0.8,en;q=0.6',
+        'accept-encoding': 'gzip, deflate',
+        cookie: 'user=me; pass=password'
+    },
+    langs: [
+        'ro',
+        'en'
+    ],
+    method: 'GET',
+    url: {
+        search: '',
+        query: {},
+        pathname: '/',
+        path: '/',
+        href: '/'
+    }
+}
+```
+
+#### connection
+Data about the current connection, object containing the remote ip address and the port
+#### cookies
+An array that contains object cookies providing their names and values
+#### headers
+An object that contains the HTTP headers of the request
+#### langs
+An array of strings that represents languages accepted by the client in the order of their relevance
+#### method
+The HTTP method of the request
+#### url
+The url of the request split in components like href, path, pathname, query as object and query as string
 ## WebSocket
 ### WebSocket server
 `.ws(path, config, callback)`
