@@ -167,7 +167,7 @@ The HTTP method of the request
 #### url
 The url of the request split in components like href, path, pathname, query as object and query as string
 ### Response interface
-The second parameter provided in callbacks for routing requests is a writable stream that defines the data sent to the client. It has next methods:
+The second parameter provided in callbacks for routing requests is a writable stream that defines the data sent to the client. It has the next methods:
 #### .cookie(name, value, config)
 name: string
 
@@ -208,7 +208,7 @@ response.redirect('/index');
 #### .type(type)
 type: string
 
-Sets the type of the content of the response. Should be used before the `.write()` method. Example:
+Sets the type of the content of the response. Default is 'html'. Should be used before the `.write()` method. Example:
 ```javascript
 response.type('html');
 ```
