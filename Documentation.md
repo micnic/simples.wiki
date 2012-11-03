@@ -7,6 +7,8 @@ var simples = require('simples');
 
 port: number
 
+simpleS needs only the port number and it sets up a HTTP server on this port.
+
 ```javascript
 var server = simples(80);
 ```
@@ -18,12 +20,14 @@ var server = new simples(80);
 ```
 
 ## Server management
-### Starting
+### Starting and restarting
 `.start(port, callback)`
 
 port: number
 
 callback: function(0)
+
+Start listening for requests on the provided port, if the server is already started, simpleS will restart the server and will listen for the new provided port.
 
 ```javascript
 server.start(80, function () {
@@ -34,6 +38,8 @@ server.start(80, function () {
 `.stop(callback)`
 
 callback: function(0)
+
+Stop the server and uses the callback function when server is stopped
 
 ```javascript
 server.stop(function () {
@@ -48,6 +54,8 @@ route: string
 
 callback: function(2)
 
+Listen for get requests and uses the callback function with request and response as parameters
+
 ```javascript
 server.get('/', function (request, response) {
     // Application logic
@@ -61,6 +69,8 @@ route: string
 
 callback: function(2)
 
+Listen for post requests and uses the callback function with request and response as parameters
+
 ```javascript
 server.post('/', function (request, response) {
     // Application logic
@@ -73,6 +83,8 @@ server.post('/', function (request, response) {
 route: string
 
 callback: function(2)
+
+Listen for all kind of requests and uses the callback function with request and response as parameters
 
 ```javascript
 server.all('/', function (request, response) {
@@ -96,12 +108,15 @@ server.getStatic('root');
 
 callback: function(2)
 
+Use the callback function with request and response as parameters for undefined routes. Only one callback function can be used for inexistent routes, if more `.notFound()` methods will be called only the last will be used for routing.
+
 ```javascript
 server.notFound(function (request, response) {
     // Application logic
 });
 ```
-### WebSocket
+## WebSocket
+### WebSocket server
 `.ws(path, config, callback)`
 
 path: string
@@ -109,6 +124,8 @@ path: string
 config: object
 
 callback: function(1)
+
+Listen for WebSocket connections. For security reasons origins and protocols should be provided in the config parameter, the length of the message can be limited, default is 1MB. The callback function comes with the connection as parameter.
 
 ```javascript
 server.ws('/', {
