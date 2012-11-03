@@ -224,7 +224,7 @@ data: string or empty
 
 If data is provided it calls the `.write()` method and ends the response. Example:
 ```javascript
-response.end('world');
+response.end('World');
 ```
 ## WebSocket
 ### WebSocket server
@@ -247,3 +247,31 @@ server.ws('/', {
     // Application logic
 });
 ```
+### WebSocket connection
+The object that represents the current WebSocket connection. The WebSocket connection is an event emitter. It has the next methods:
+#### .getConnections()
+Return all the connections that exist at the moment.
+#### .getRequest()
+Return the HTTP request made by the client to create this WebSocket connection.
+#### .getSocket()
+Return the TCP socket used to maintain this WebSocket connection.
+#### .send(data)
+data: string or buffer
+
+Sends a message to the client. If `data` is a buffer then the sent message will be of binary type, else - text type.
+#### .broadcast(data, filter)
+data: string or buffer
+
+filter: function(3)
+
+Sends a message to all connected clients. Clients can be filtered by providing the second parameter, equivalent to `Array.filter()`. Example:
+```javascript
+connection.broadcast('HelloWorld', function (element, index, array) {
+    return element.id % 2; // Will send the message to clients that have an odd id
+});
+```
+The WebSocket connection has the next events:
+#### message
+Emitted when the server receives a message from the client
+#### close
+Emitted when the connection is closed
