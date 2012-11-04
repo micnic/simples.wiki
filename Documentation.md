@@ -251,6 +251,10 @@ server.ws('/', {
 The object that represents the current WebSocket connection. The WebSocket connection is an event emitter. It has the next methods:
 #### .getConnections()
 Return all the connections that exist at the moment.
+#### .getOrigin()
+Return the origin of the WebSocket connection
+#### .getProtocols()
+Return the array of protocols of the WebSocket connection
 #### .getRequest()
 Return the HTTP request made by the client to create this WebSocket connection.
 #### .getSocket()
