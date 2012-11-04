@@ -271,7 +271,7 @@ filter: function(3)
 Sends a message to all connected clients. Clients can be filtered by providing the second parameter, equivalent to `Array.filter()`. Example:
 ```javascript
 connection.broadcast('HelloWorld', function (element, index, array) {
-    return element.id % 2; // Will send the message to clients that have an odd id
+    return element.getProtocols().indexOf('chat') >= 0; // Will send the message to clients that use "chat" as a subprotocol
 });
 ```
 The WebSocket connection has the next events:
