@@ -194,7 +194,7 @@ response.download('attachement.html');
 #### .lang(language)
 language: string
 
-Sets the language of the response. Should be used before the `.write()` method. Example:
+Sets the language of the response. Should be used before the `.write()` method. Should be used only once. Example:
 ```javascript
 response.lang('ro');
 ```
@@ -208,7 +208,7 @@ response.redirect('/index');
 #### .type(type)
 type: string
 
-Sets the type of the content of the response. Default is 'html'. Should be used before the `.write()` method. Example:
+Sets the type of the content of the response. Default is 'html'. Should be used before the `.write()` method. Should be used only once. Example:
 ```javascript
 response.type('html');
 ```
