@@ -262,7 +262,7 @@ Return the TCP socket used to maintain this WebSocket connection.
 #### .send(data)
 data: string or buffer
 
-Sends a message to the client. If `data` is a buffer then the sent message will be of binary type, else - text type.
+Sends a message to the client. If `data` is a buffer then the sent message will be of binary type, else - text type, objects, arrays and numbers are stringified.
 #### .broadcast(data, filter)
 data: string or buffer
 
