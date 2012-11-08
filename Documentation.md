@@ -97,7 +97,7 @@ server.all('/', function (request, response) {
 
 path: string
 
-`path` is the local path to a folder that contains static files (for example: css and js files), this folder will serve as the root folder for the server. Only one folder should be used to server static files, if more `.getStatic()` methods will be called only the last will be used to serve static files. The folder with static files can contain other folders, their content will be also served. The provided path must be relative to the current working directory.
+`path` is the local path to a folder that contains static files (for example: css and js files), this folder will serve as the root folder for the server. simleS will return response status 304 (Not Modified) if the files have not been changed since last visit of the client. Only one folder should be used to server static files, if more `.getStatic()` methods will be called only the last will be used to serve static files. The folder with static files can contain other folders, their content will be also served. The provided path must be relative to the current working directory.
 
 ```javascript
 server.getStatic('root');
