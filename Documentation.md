@@ -120,6 +120,7 @@ server.notFound(function (request, response) {
 The first parameter provided in callbacks for routing requests is an object that contains data about the current request. Example:
 ```javascript
 {
+    body: '',
     connection: {
         ip: '127.0.0.1',
         port: 50505
@@ -154,6 +155,8 @@ The first parameter provided in callbacks for routing requests is an object that
 }
 ```
 
+#### body
+The content of the body of the request, for GET requests it is empty, for POST request it will contain an object representing the POST query.
 #### connection
 Data about the current connection, object containing the remote ip address and the port
 #### cookies
