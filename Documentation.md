@@ -145,6 +145,10 @@ The first parameter provided in callbacks for routing requests is an object that
         'en'
     ],
     method: 'GET',
+    query: {
+        get: {},
+        post: {}
+    },
     url: {
         search: '',
         query: {},
@@ -156,7 +160,7 @@ The first parameter provided in callbacks for routing requests is an object that
 ```
 
 #### body
-The content of the body of the request, for GET requests it is empty, for POST request it will contain an object representing the POST query.
+The content of the body of the request, for GET requests it is empty, for POST request it will contain plain data, if you need an object representing this query use `request.query.post`.
 #### connection
 Data about the current connection, object containing the remote ip address and the port
 #### cookies
@@ -167,6 +171,8 @@ An object that contains the HTTP headers of the request
 An array of strings that represents languages accepted by the client in the order of their relevance
 #### method
 The HTTP method of the request
+#### query
+The object that contains 2 parameters: get - for GET method queries and post - for POST method queries
 #### url
 The url of the request split in components like href, path, pathname, query as object and query as string
 ### Response interface
