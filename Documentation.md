@@ -39,7 +39,7 @@ server.start(80, function () {
 
 callback: function(0)
 
-Stop the server and uses the callback function when server is stopped
+Stop the server and uses the callback function when server is stopped.
 
 ```javascript
 server.stop(function () {
@@ -54,7 +54,7 @@ route: string
 
 callback: function(2)
 
-Listen for get requests and uses the callback function with request and response as parameters
+Listen for get requests and uses the callback function with request and response as parameters.
 
 ```javascript
 server.get('/', function (request, response) {
@@ -69,7 +69,7 @@ route: string
 
 callback: function(2)
 
-Listen for post requests and uses the callback function with request and response as parameters
+Listen for post requests and uses the callback function with request and response as parameters.
 
 ```javascript
 server.post('/', function (request, response) {
@@ -84,7 +84,7 @@ route: string
 
 callback: function(2)
 
-Listen for all kind of requests and uses the callback function with request and response as parameters
+Listen for all kind of requests and uses the callback function with request and response as parameters.
 
 ```javascript
 server.all('/', function (request, response) {
@@ -162,19 +162,19 @@ The first parameter provided in callbacks for routing requests is an object that
 #### body
 The content of the body of the request, for GET requests it is empty, for POST request it will contain plain data, if you need an object representing this query use `request.query.post`.
 #### connection
-Data about the current connection, object containing the remote ip address and the port
+Data about the current connection, object containing the remote ip address and the port.
 #### cookies
-An array that contains object cookies providing their names and values
+An array that contains object cookies providing their names and values.
 #### headers
-An object that contains the HTTP headers of the request
+An object that contains the HTTP headers of the request.
 #### langs
-An array of strings that represents languages accepted by the client in the order of their relevance
+An array of strings that represents languages accepted by the client in the order of their relevance.
 #### method
-The HTTP method of the request
+The HTTP method of the request.
 #### query
-The object that contains 2 parameters: get - for GET method queries and post - for POST method queries
+The object that contains 2 parameters: get - for GET method queries and post - for POST method queries.
 #### url
-The url of the request split in components like href, path, pathname, query as object and query as string
+The url of the request split in components like href, path, pathname, query as object and query as string.
 ### Response interface
 The second parameter provided in callbacks for routing requests is a writable stream that defines the data sent to the client. It has the next methods:
 #### .cookie(name, value, config)
@@ -285,6 +285,6 @@ connection.broadcast('HelloWorld', function (element, index, array) {
 ```
 The WebSocket connection has the next events:
 #### message
-Emitted when the server receives a message from the client
+Emitted when the server receives a message from the client.
 #### close
-Emitted when the connection is closed
+Emitted when the connection is closed.
