@@ -162,7 +162,7 @@ The content of the body of the request, for GET requests it is empty, for POST r
 #### connection
 Data about the current connection, object containing the remote ip address and the port.
 #### cookies
-An array that contains object cookies providing their names and values.
+An array (soon will be transformed in an object) that contains object cookies providing their names and values.
 #### files
 An object that contains files send using POST method with multipart/form-data content type.
 #### headers
