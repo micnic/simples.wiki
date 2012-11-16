@@ -84,7 +84,7 @@ route: string
 
 callback: function(2)
 
-Listen for all kind of requests and uses the callback function with request and response as parameters.
+Listen for both GET and POST requests and uses the callback function with request and response as parameters.
 
 ```javascript
 server.all('/', function (request, response) {
@@ -103,15 +103,17 @@ path: string
 server.getStatic('root');
 ```
 
-### Inexistent routes
-`.notFound(callback)`
+### Error routes
+`.error(code, callback)`
+
+code: number
 
 callback: function(2)
 
-Use the callback function with request and response as parameters for undefined routes. Only one callback function can be used for inexistent routes, if more `.notFound()` methods will be called only the last will be used for routing.
+Use the callback function with request and response as parameters for errors that can have place. Only one callback function can be used for a specific error code, if more `.error()` methods will be called for the same error code only the last will be used for routing. Possible values for error codes are: 400 (Bad Request), 404 (Not Found), 405 (Method Not Allowed) and 500 (Internal Server Error).
 
 ```javascript
-server.notFound(function (request, response) {
+server.error(404, function (request, response) {
     // Application logic
 });
 ```
