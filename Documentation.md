@@ -77,7 +77,7 @@ server.post('/', function (request, response) {
 });
 ```
 
-### All kind of requests
+### All requests
 `.all(route, callback)`
 
 route: string
@@ -93,14 +93,14 @@ server.all('/', function (request, response) {
 ```
 
 ### Static files
-`.getStatic(path)`
+`.serve(path)`
 
 path: string
 
-`path` is the local path to a folder that contains static files (for example: css and js files), this folder will serve as the root folder for the server. simpleS will return response status 304 (Not Modified) if the files have not been changed since last visit of the client. Only one folder should be used to server static files, if more `.getStatic()` methods will be called only the last will be used to serve static files. The folder with static files can contain other folders, their content will be also served. The provided path must be relative to the current working directory.
+`path` is the local path to a folder that contains static files (for example: css and js files), this folder will serve as the root folder for the server. simpleS will return response status 304 (Not Modified) if the files have not been changed since last visit of the client. Only one folder should be used to server static files, if more `.serve()` methods will be called only the last will be used to serve static files. The folder with static files can contain other folders, their content will be also served. The provided path must be relative to the current working directory.
 
 ```javascript
-server.getStatic('root');
+server.serve('root');
 ```
 
 ### Error routes
@@ -127,13 +127,10 @@ The first parameter provided in callbacks for routing requests is an object that
         ip: '127.0.0.1',
         port: 50505
     },
-    cookies: [{
-        name: 'user',
-        value: 'me'
-    }, {
-        name: 'pass',
-        value: 'password'
-    }],
+    cookies: {
+        user: 'me',
+        pass: 'password'
+    },
     files: {},
     headers: {
         host: 'localhost',
@@ -164,7 +161,7 @@ The content of the body of the request, for GET requests it is empty, for POST r
 #### connection
 Data about the current connection, object containing the remote ip address and the port.
 #### cookies
-An array (soon will be transformed in an object) that contains object cookies providing their names and values.
+An object that contains the cookies provided by the client.
 #### files
 An object that contains files send using POST method with multipart/form-data content type.
 #### headers
@@ -236,6 +233,13 @@ data: string or empty
 If data is provided it calls the `.write()` method and ends the response. Example:
 ```javascript
 response.end('World');
+```
+#### .send(data)
+data: any value except undefined
+
+Writes preformatted data to the response stream and ends the response. Will stringify objects, arrays, booleans and numbers. Should not be used with `.write()` or `.end()` methods. Should be used only once. Example:
+```javascript
+response.send(['Hello', 'World']);
 ```
 ## WebSocket
 ### WebSocket host
