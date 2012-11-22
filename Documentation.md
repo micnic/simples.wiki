@@ -167,7 +167,7 @@ The first parameter provided in callbacks for routing requests is an object that
 ```
 
 #### body
-The content of the body of the request, for GET requests it is empty, for POST request it will contain plain data, if you need an object representing this query use `request.query.post`.
+The content of the body of the request, for GET requests it is empty, for POST request it will contain plain data, parsed data is contained in `request.query`.
 #### connection
 Data about the current connection, object containing the remote ip address and the port.
 #### cookies
@@ -185,7 +185,7 @@ The object that contains queries from both GET and POST methods.
 #### session
 A container used to keep important data on the server-side, the clients have access to this data using the `_session` cookie.
 #### url
-The url of the request split in components like href, path, pathname, query as object and query as string.
+The url of the request split in components like href, path, pathname, query as object and query as string (search).
 ### Response interface
 The second parameter provided in callbacks for routing requests is a writable stream that defines the data sent to the client. It has the next methods:
 #### .cookie(name, value, config)
