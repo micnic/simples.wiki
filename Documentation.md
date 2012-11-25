@@ -199,7 +199,7 @@ Sets the cookies sent to the client, providing a name, a value and an object to 
 ```javascript
 response.cookie('user', 'me', {
     expires: new Date(new Date().valueOf() + 3600000), // or maxAge: 3600000, default is undefined
-    path: '/', // Default is the root of the server
+    path: '/path/', // Default is the root of the server
     domain: 'localhost', // Default is the domain of the server
     httpOnly: false, // Default is true
 });
@@ -256,18 +256,18 @@ config: object
 
 callback: function(1)
 
-Listen for WebSocket connections. For security reasons origins and protocols should be provided in the config parameter, the length of the message can be limited, default is 1MB. The callback function comes with the connection as parameter.
+Create WebSocket host and listen for WebSocket connections. For security reasons only requests from the current host or local file system origins are accepted, to accept requests from another locations the `.accept()` method from the simpleS instance should be used. Also, for additional security or logic separation, protocols should be provided in the config parameter, by default no protocols are required, the length of the message can be limited too, default is 1MiB, the value is defined in bytes. The callback function comes with the connection as parameter.
 
 ```javascript
 server.ws('/', {
-    messageMaxLength: 1024,
-    protocols: ['chat']
+    length: 1024,
+    protocols: ['', 'echo']
 }, function (connection) {
     // Application logic
 });
 ```
 ### WebSocket connection
-The object that represents the current WebSocket connection. The WebSocket connection is an event emitter. It has the next methods:
+The object that represents the current WebSocket connection. The WebSocket connection is an event emitter. It has the next attributes and methods:
 #### .protocols
 The array of protocols of the WebSocket connection.
 #### .request
