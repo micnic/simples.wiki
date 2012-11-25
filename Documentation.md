@@ -46,7 +46,7 @@ server.stop(function () {
     // Application logic
 });
 ```
-### CORS
+### CORS (Cross-Origin Resource Sharing)
 `.accept(origins)`
 
 origins: array of strings
