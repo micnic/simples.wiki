@@ -51,7 +51,7 @@ name: string
 
 simpleS can serve multiple domains on the same server and port, using `.host()` method it's simple to specify which host should use which routes. By default simpleS has the main host which will route all existent routes of the simpleS instance, this is vital for one host on server or when it is needed a general behavior for incoming requests. Routing methods explained below are applicable on simpleS instance, for the main host, and on this method to define different hosts. Example:
 ```javascript
-server.host(['example.com', 'www.example.com']);
+server.host('example.com');
 ```
 ### CORS (Cross-Origin Resource Sharing)
 `.accept(origins)`
