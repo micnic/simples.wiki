@@ -1,4 +1,4 @@
-**simpleS is under active development, the API may change from version to version, it is highly recommended to read the documentation of the current version as there may me be some radical changes**
+***simpleS is under active development, the API may change from version to version, it is highly recommended to read the documentation of the current version as there may me be some radical changes***
 ```javascript
 var simples = require('simples');
 ```
