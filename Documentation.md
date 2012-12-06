@@ -58,9 +58,9 @@ server.host('example.com');
 
 origins: array of strings
 
-simpleS provide a very simple way to accept cross-origin requests. It will automatically check the origin of the request and if it is in the list then it will response positively. By default the server will accept requests only from the host and local file system origins. To accept requests from any origin use `['*']`. This method is applicable on the current or the main host (see Virtual Hosting). These limitations will work for HTTP GET and POST request and even for WebSocket requests. Example:
+simpleS provide a very simple way to accept cross-origin requests. It will automatically check the origin of the request and if it is in the list then it will response positively. By default the server will accept requests only from the host and local file system origins. To accept requests from any origin use `'*'`, if this parameter is used as the first parameter then all next origins are rejected. `'null'` is used for local file system origin. This method is applicable on the current or the main host (see Virtual Hosting). These limitations will work for HTTP GET and POST request and even for WebSocket requests. Example:
 ```javascript
-server.accept(['null', 'localhost', 'www.example.com']);
+server.accept('null', 'localhost', 'example.com');
 ```
 ## Routing
 All the methods described below are applicable on the current or the main host (see Virtual Hosting).
