@@ -24,7 +24,7 @@ port: number
 
 callback: function(0)
 
-Start listening for requests on the provided port. If the server is already started,  then simpleS will restart the server and will listen on the new provided port. Can have an optional callback.
+Start listening for requests on the provided port. If the server is already started,  then simpleS will restart the server and will listen on the new provided port. Can have an optional callback. All connection in simpleS are keeped alive and the restart can take up to 5 seconds. While restarting no new connection will be accepted but existing connections will be still served.
 
 ```javascript
 server.start(80, function () {
@@ -36,7 +36,7 @@ server.start(80, function () {
 
 callback: function(0)
 
-Stop the server. Can have an optional callback.
+Stop the server. Can have an optional callback. All connection in simpleS are keeped alive and the closing can take up to 5 seconds. While closing no new connection will be accepted but existing connections will be still served.
 
 ```javascript
 server.stop(function () {
