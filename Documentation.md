@@ -468,11 +468,11 @@ socket.on(EVENT, function (data) {
     // Application logic
 });
 ```
-##### Sending Data in Raw Mode
+###### Sending Data in Raw Mode
 ```javascript
 socket.send(data);
 ```
-##### Sending Data in Advanced Mode
+###### Sending Data in Advanced Mode
 ```javascript
 socket.send(event, data);
 ```
