@@ -54,10 +54,15 @@ server.host('example.com');
 ```
 #### Host Management
 `.open()`
+
 Make the host active, this method is called automatically when a host is created.
+
 `.close()`
+
 Closes all the child WebSocket hosts and make the host inactive.
+
 `.destroy()`
+
 Close the host and removes it from the server. Can not detroy the main host.
 ### CORS (Cross-Origin Resource Sharing)
 `.accept([arguments])`
