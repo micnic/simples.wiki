@@ -178,7 +178,7 @@ route: string
 
 callback: function(2)
 
-Listen for both `GET` and `POST` requests and uses the callback function with request and response as parameters, this is useful for defining general behavior for both types of requests. This method is prioritized against `.get()` and `.post()` methods. If route is omitted, then the callback is triggered on root.
+Listen for both `GET` and `POST` requests and uses the callback function with request and response as parameters, this is useful for defining general behavior for both types of requests. This method is prioritized against `.get()` and `.post()` methods.
 
 ```javascript
 server.all('/', function (request, response) {
@@ -194,7 +194,7 @@ route: string
 
 callback: function(2)
 
-Listen for get requests and uses the callback function with request and response as parameters. If route is omitted, then the callback is triggered on root.
+Listen for get requests and uses the callback function with request and response as parameters.
 
 ```javascript
 server.get('/', function (request, response) {
@@ -210,7 +210,7 @@ route: string
 
 callback: function(2)
 
-Listen for post requests and uses the callback function with request and response as parameters. If route is omitted, then the callback is triggered on root.
+Listen for post requests and uses the callback function with request and response as parameters.
 
 ```javascript
 server.post('/', function (request, response) {
