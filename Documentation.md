@@ -18,27 +18,12 @@ simpleS needs only the port number and it sets up a HTTP server on this port.
 var server = simples(80);
 ```
 
-To set up a HTTPS server the options object is needed with `key` and `cert` attributes, these will be the paths to the `.pem` files. To create a really good HTTPS server it will be needed to add a redirect for the simple HTTP connections, if the `redirect` attribute is set to `true` a HTTP server will be created on port 80 and will redirect all the requests to the HTTPS server.
+To set up a HTTPS server the options object is needed with `key` and `cert` attributes, these will be the paths to the `.pem` files. The requests on HTTPS are always listen on port 443. Automatically, with the HTTPS server a HTTP server is created which will redirect all requests to the HTTPS.
 
 ```javascript
 var server = simples(443, {
-	key: 'path/to/key.pem',
-	cert: 'path/to/certificate.pem',
-	redirect: true
-});
-```
-
-For more freedom in development, it is possible to create a simpleS instance which will redirect in a complex way the HTTP requests.
-
-```javascript
-var redirect = simples(80);
-
-redirect.get('/', function (connection) {
-	connection.end('Please try HTTPS');
-});
-
-redirect.error(404, function (connection) {
-	connection.redirect('https://' + connection.host + connection.url.href);
+    key: 'path/to/key.pem',
+    cert: 'path/to/certificate.pem'
 });
 ```
 
@@ -50,13 +35,13 @@ redirect.error(404, function (connection) {
 
 port: number
 
-callback: function(0)
+callback: function()
 
-Start listening for requests on the provided port. If the server was started before, simpleS will get sessions from the `.sessions` file if they exist or they have a valid structure. If the server is already started,  then simpleS will restart the server and will listen on the new provided port. Can have an optional callback. All connection in simpleS are kept alive and the restart can take few seconds, for closing alive http and ws connections. While restarting, no new connection will be accepted but existing connections will be still served. This method is called automatically when a new simpleS instance is created, it is not needed to call it explicitly on server creation. The purpose of this method is to provide a way to switch port or to start a closed simpleS instance.
+Start listening for requests on the provided port. If the server was started before, simpleS will get sessions from the `.sessions` file if they exist or they have a valid structure. If the server is already started,  then simpleS will restart the server and will listen on the new provided port. Can have an optional callback. All connection in simpleS are kept alive and the restart can take few seconds, for closing alive http and ws connections. While restarting, no new connection will be accepted but existing connections will be still served. This method is called automatically when a new simpleS instance is created, it is not needed to call it explicitly on server creation. The purpose of this method is to provide a way to switch port or to start a stopped simpleS instance.
 
 ```javascript
 server.start(80, function () {
-	// Application logic
+    // Application logic
 });
 ```
 
@@ -64,13 +49,13 @@ server.start(80, function () {
 
 `.stop([callback])`
 
-callback: function(0)
+callback: function()
 
 Stop the server. The existing sessions are saved to the `.sessions` file for further access. Can have an optional callback. All connection in simpleS are kept alive and the closing can take few seconds, for closing alive http and ws connections. While closing, no new connection will be accepted but existing connections will be still served. The purpose of this method is to provide a way for closing the server and save the existing session for future use.
 
 ```javascript
 server.stop(function () {
-	// Application logic
+    // Application logic
 });
 ```
 
@@ -128,46 +113,36 @@ server.referer('example.com', 'test.com'); // Will respond only to these 2 refer
 
 ### Templating
 
-`.engine(engine[, prefix])`
+`.engine(engine)`
 
 engine: object
 
-prefix: string
-
-simpleS provide a simple way to use template engines for response rendering, for this it is necessary to define the needed template engine, the `.render()` method if available or the template engine itself  will be used to render the response. The templates are rendered using the `.render()` method of Response Interface and by adding the prefix it is possible to define a path to the container folder with the templates. The rendering method should accept 2 parameters, `source` and `imports`, `source` should be a string that defines the path to the templates, `imports` may be an optional parameter and should be an object containing data to be injected in the templates. If the template engine does not correspond to these requirements then a wrapper object should be applied. This method is applicable on each host independently (see Virtual Hosting). Recommended template engine: [simpleT](http://micnic.github.com/simpleT/).
+To render templates it is necessary to define the needed template engine which has a `.render()` method. The rendering method should accept 2 parameters, `source` and `imports`, `source` should be a string that defines the path to the templates, `imports` may be an optional parameter and should be an object containing data to be injected in the templates. The templates are rendered using the `.render()` method of Connection Interface. If the template engine does not correspond to these requirements then a wrapper object should be applied. This method is applicable on each host independently (see Virtual Hosting). Recommended template engine: [simpleT](http://micnic.github.com/simpleT).
 
 ```javascript
-// In all examples the templates will be taken from "'templates/' + source"
 
 var noopEngine = {
-	render: function (source) {
-		console.log(source);
-		return source;
-	}
+    render: function (source) {
+        console.log(source);
+        return source;
+    }
 };
 
-server.engine(noopEngine, 'templates');
+server.engine(noopEngine);
 
-// Another example
-var noopRender = function (source) {
-	console.log(source);
-	return source;
-};
-
-server.engine(noopRender, 'templates');
-
-// Wrapped engine example
+// Wrapped unsupported template engine example
 var unsupportedEngine = {
-	renderFile: function (imports, source) {
-		// Some code
-	}
+    renderFile: function (imports, source) {
+        console.log(source);
+        return source;
+    }
 };
 
 server.engine({
-	render: function (source, imports) {
-		unsupportedEngine.renderFile(imports, source);
-	}
-}, 'templates');
+    render: function (source, imports) {
+        unsupportedEngine.renderFile(imports, source);
+    }
+});
 ```
 
 ## Routing
@@ -180,66 +155,79 @@ All the methods described below are applicable on each host independently (see [
 'user/:user/action/:action'; // Advanced route with named parameters
 
 /*
-	This route will match this request url:
+    This route will match this request url:
 
-	/user/mary/action/cooking
+    /user/mary/action/cooking
 
-	with parameters:
+    with parameters:
 
-	{
-		user: 'mary',
-		action: 'cooking'
-	}
+    {
+        user: 'mary',
+        action: 'cooking'
+    }
 */
-
 ```
 
 ### All Requests
 
-`.all(route, callback)`
+`.all(route, result)`
 
-route: string
+route: array[strings] or string
 
-callback: function(1)
+result: string or function(connection)
 
-Listen for both `GET` and `POST` requests and uses the callback function with request and response as parameters, this is useful for defining general behavior for both types of requests. This method is prioritized against `.get()` and `.post()` methods.
-
-```javascript
-server.all('/', function (connection) {
-	// Application logic
-});
-```
+Listen for both `GET` and `POST` requests and uses a callback function with connection as parameter or a string for rendering (see `Connection.render()`), this is useful for defining general behavior for both types of requests. This method is prioritized against `.get()` and `.post()` methods.
 
 ### GET Requests
 
-`.get(route, callback)`
+`.get(route, result)`
 
-route: string
+route: array[strings] or string
 
-callback: function(1)
+result: string or function(connection)
 
-Listen for get requests and uses the callback function with request and response as parameters.
-
-```javascript
-server.get('/', function (connection) {
-	// Application logic
-});
-```
+Listen for get requests and uses a callback function with connection as parameter or a string for rendering (see `Connection.render()`).
 
 ### POST Requests
 
-`.post(route, callback)`
+`.post(route, result)`
 
-route: string
+route: array[strings] or string
 
-callback: function(1)
+result: string or function(connection)
 
-Listen for post requests and uses the callback function with request and response as parameters.
+Listen for post requests and uses a callback function with connection as parameter or a string for rendering (see `Connection.render()`).
+
+### Error Routes
+
+`.error(code, result)`
+
+code: 404, 405 or 500
+
+result: string or function(connection)
+
+Listen for errors that can have place and uses a callback function with connection as parameter or a string for rendering (see `Connection.render()`). Only one method call can be used for a specific error code, if more `.error()` methods will be called for the same error code only the last will be used for routing. Possible values for error codes are: 404 (Not Found), 405 (Method Not Allowed) and 500 (Internal Server Error). If no error routes are defined, then the default ones will be used.
+
+#### Examples for `.all()`, `.get()`, `.post()` and `.error()` methods:
 
 ```javascript
-server.post('/', function (connection) {
-	// Application logic
+server.all('/', function (connection) {
+    // Application logic
 });
+
+server.get([
+    '/',
+    '/index'
+], function (connection) {
+    // Application logic
+});
+
+server.error(404, 'not_found.ejs');
+
+server.post([
+    '/',
+    '/index'
+], 'index.ejs');
 ```
 
 ### Static Files
@@ -248,31 +236,25 @@ server.post('/', function (connection) {
 
 path: string
 
-callback: function(1)
+callback: function(connection)
 
 `path` is the local path to a folder that contains static files (for example: images, css or js files), this folder will serve as the root folder for the server. simpleS will return response status 304 (Not Modified) if the files have not been changed since last visit of the client. Only one folder should be used to serve static files, if more `.serve()` methods will be called only the last will be used to serve static files. The folder with static files can contain other folders, their content will be also served. The provided path must be relative to the current working directory. The `callback` parameter is the same as for `GET` and `POST` requests, but it is triggered only when the client accesses the root of a sub folder of the folder with static files, this parameter is optional. All files are dynamically cached for better performance.
 
 ```javascript
 server.serve('root', function (connection) {
-	// Application logic
+    // Application logic
 });
 ```
 
-### Error Routes
+### Removing Routes
 
-`.error(code, callback)`
+`.leave([type, route])`
 
-code: number
+type: 'all', 'error', 'get', 'post' or 'serve'
 
-callback: function(1)
+route: 404, 405, 500, array[strings] or string
 
-Use the callback function with request and response as parameters for errors that can have place. Only one callback function can be used for a specific error code, if more `.error()` methods will be called for the same error code only the last will be used for routing. Possible values for error codes are: 404 (Not Found), 405 (Method Not Allowed) and 500 (Internal Server Error). If no error routes are defined, then the default ones will be used. 
-
-```javascript
-server.error(404, function (connection) {
-	// Application logic
-});
-```
+Removes a specific route, a set od routes, a specific type of routes or all routes. If the type and the route is specified, then the route or the set of routes of this type are removed. If only the type is specified, then all routes of this type will be removed. If no parameters are specified, then the routes will be set in their default values. Routes should be specified in the same way that these were added.
 
 ### Connection Interface
 
@@ -280,37 +262,48 @@ The parameter provided in callbacks for routing requests is an object that conta
 
 ```javascript
 {
-	body: '',
-	cookies: {
-		user: 'me',
-		pass: 'password'
-	},
-	files: {},
-	headers: {
-		host: 'localhost',
-		'user-agent': 'myBrowser',
-		accept: 'text/html',
-		'accept-language': 'ro;q=0.8,en;q=0.6',
-		'accept-encoding': 'gzip, deflate',
-		cookie: 'user=me; pass=password'
-	},
-	host: 'localhost',
-	langs: [
-		'ro',
-		'en'
-	],
-	method: 'GET',
-	query: {},
-	params: {},
-	session: {},
-	url: {
-		search: '',
-		query: {},
-		pathname: '/',
-		path: '/',
-		href: '/'
-	}
-	/* methods */
+    body: '',
+    cookies: {
+        user: 'me',
+        pass: 'password'
+    },
+    files: {},
+    headers: {
+        host: 'localhost',
+        'user-agent': 'myBrowser',
+        accept: 'text/html',
+        'accept-language': 'ro;q=0.8,en;q=0.6',
+        'accept-encoding': 'gzip, deflate',
+        cookie: 'user=me; pass=password'
+    },
+    host: 'localhost',
+    ip: '127.0.0.1',
+    langs: [
+        'ro',
+        'en'
+    ],
+    method: 'GET',
+    query: {},
+    params: {},
+    path: '/'
+    session: {},
+    url: {
+        /* These will never be filled
+        auth: null,
+        hash: null,
+        */
+        host: 'localhost:12345',
+        hostname: 'localhost',
+        href: 'http://localhost:12345/',
+        pathname: '/',
+        path: '/',
+        port: '12345',
+        protocol: 'http:',
+        query: {},
+        search: '',
+        slashes: true
+    }
+    /* methods */
 }
 ```
 
@@ -333,6 +326,10 @@ An object that contains the HTTP headers of the request.
 #### .host
 The hostname from the `Host` header.
 
+#### .ip
+
+The remote ip address of the request.
+
 #### .langs
 
 An array of strings that represents languages accepted by the client in the order of their relevance.
@@ -341,13 +338,17 @@ An array of strings that represents languages accepted by the client in the orde
 
 The HTTP method of the request, it can be `GET`, `HEAD` or `POST` for usual requests, but can have a different value on error `405`.
 
-#### .query
-
-The object that contains queries from both GET and POST methods, it is recommended to use different names for queries from both methods, if there are two queries with the same name then the GET query will be overwritten.
-
 #### .params
 
 The object that contains named parameters from the route. This object is only populated when the request url match a specific route with named parameters. The named parameters represents strings that are limited only by `/` or the end of the url.
+
+#### .path
+
+The pathname of the url of the request.
+
+#### .query
+
+The object that contains queries from both GET and POST methods, it is recommended to use different names for queries from both methods, if there are two queries with the same name then the GET query will be overwritten.
 
 #### .session
 
@@ -357,7 +358,7 @@ A container used to keep important data on the server-side, the clients have acc
 
 The url of the request split in components, see [`url`](http://nodejs.org/api/url.html) core module for more details.
 
-#### .cookie(name, value, attributes)
+#### .cookie(name, value[, attributes])
 
 name: string
 
@@ -365,15 +366,15 @@ value: string
 
 attributes: object
 
-Sets the cookies sent to the client, providing a name, a value and an object to configure the expiration time, to limit the domain and the path and to specify if the cookie is http only. Can be used multiple times, but before `.write()` method.
+Sets the cookies sent to the client, providing a name, a value and an object to configure the expiration time, to limit the domain and the path and to specify if the cookie is http only. To make a cookie to be removed on the client the expiration time should be set in `0`. Can be used multiple times, but before `.write()` method.
 
 ```javascript
 connection.cookie('user', 'me', {
-	expires: 3600, // or maxAge: 3600, Set the expiration time of the cookie in seconds
-	path: '/path/', // Path of the cookie, should be defined only if it is different from the root, the first slash may be omitted, simpleS will add it
-	domain: 'localhost', // Domain of the cookie, should be defined only if it is different from the current host
-	secure: false, // Set if the cookie is secured, used by HTTPS
-	httpOnly: false, // Set if the cookie can not be changed from client-side
+    expires: 3600,          // or maxAge: 3600, Set the expiration time of the cookie in seconds
+    path: '/path/',         // Path of the cookie, should be defined only if it is different from the root, the first slash may be omitted, simpleS will add it
+    domain: 'localhost',    // Domain of the cookie, should be defined only if it is different from the current host
+    secure: false,          // Set if the cookie is secured, used by HTTPS
+    httpOnly: false,        // Set if the cookie can not be changed from client-side
 });
 ```
 
@@ -381,7 +382,7 @@ connection.cookie('user', 'me', {
 
 name: string
 
-value: string or array of strings
+value: string or array[strings]
 
 Sets the header of the response. Usually simpleS manages the headers of the response by itself setting the cookies, the languages, the content type or when redirecting the client, in these cases the method `.header()` should not be used. If the header already exists in the list then its value will be replaced. To send multiple headers with the same name the value should be an array of strings.
 
@@ -405,7 +406,7 @@ path: string
 
 permanent: boolean
 
-Redirects the client to the provided path. If the redirect is permanent then the `redirect` parameter should be set as true. For temporary redirects the code `302` is set, for permanent redirects - `301`. Should not be used with the other methods except `.cookie()`, which should be placed before.
+Redirects the client to the provided path. If the redirect is permanent then the second parameter should be set as true. For permanent redirects the code `302` is set, for temporary redirects - `301`. Should not be used with the other methods except `.cookie()`, which should be placed before.
 
 ```javascript
 connection.redirect('/index', true);
@@ -423,11 +424,15 @@ Sets the type of the content of the response. Default is 'html'. By default uses
 connection.type('html');
 ```
 
-#### .send(data)
+#### .send(data[, replacer, space])
 
 data: any value
 
-Writes preformatted data to the response stream and ends the response, useful for sending JSON format. Arrays, booleans, numbers and objects are stringified. Should not be used with `.write()` or `.end()` methods, but `.write()` method can be used before. Should be used only once.
+replacer: array[numbers or strings] or function(key, value)
+
+space: number of string
+
+Writes preformatted data to the response stream and ends the response, implements the functionality of `JSON.stringify()` for arrays, booleans, numbers and objects, buffers and strings are sent as they are. Should not be used with `.write()` or `.end()` methods, but `.write()` method can be used before. Should be used only once.
 
 ```javascript
 connection.send(['Hello', 'World']);
@@ -452,7 +457,9 @@ imports: object
 Renders the response using the template engine defined by the host in `.engine()` method (see Templating). Should not be used with `.write()` or `.end()` methods, but `.write()` method can be used before. Should be used only once.
 
 ```javascript
-connection.render('HelloWorld');
+connection.render('Hello <%= world %>', {
+    world: 'World'
+});
 ```
 
 ## WebSocket
@@ -467,17 +474,17 @@ path: string
 
 config: object
 
-callback: function(1)
+callback: function(connection)
 
 Create WebSocket host and listen for WebSocket connections. For security reasons only requests from the current host or local file system origins are accepted, to accept requests from another locations the `.accept()` method from the simpleS instance should be used. Also, for additional security or logic separation, protocols should be provided in the `config` parameter, they should match on the server and on the client, the length of the message can be limited too, default is 1MiB, the value is defined in bytes. The connection can be used in raw and advanced mode. The advanced mode allows an event based communication over the WebSocket connection, while the raw mode represents a low level communication, default is advanced mode. The callback function comes with the connection as parameter.
 
 ```javascript
 var echo = server.ws('/', {
-	length: 1024,
-	protocols: ['', 'echo'],
-	raw: true
+    length: 1024,
+    protocols: ['', 'echo'],
+    raw: true
 }, function (connection) {
-	// Application logic
+    // Application logic
 });
 ```
 
@@ -485,16 +492,16 @@ var echo = server.ws('/', {
 
 config: object
 
-callback: function(1)
+callback: function(connection)
 
 Restarts the WebSocket host with new configuration and callback. The missing configuration parameters will not be changed. This method is called automatically when a new WebSocket host is created, it is not needed to call it explicitly on WebSocket host creation.
 
 ```javascript
 echo.start({
-	length: 512,
-	protocols: ['', 'echo']
+    length: 512,
+    protocols: ['', 'echo']
 }, function (connection) {
-	// Application logic
+    // Application logic
 });
 ```
 
@@ -512,13 +519,13 @@ event: string
 
 data: string or buffer
 
-filter: function(3)
+filter: function(element, index, array)
 
 Sends a message to all connected clients. Clients can be filtered by providing the `filter` parameter, equivalent to `Array.filter()`.
 
 ```javascript
 echo.broadcast('HelloWorld', function (element, index, array) {
-	return element.protocols.indexOf('echo') >= 0; // Will send the message to clients that use "chat" as a sub protocol
+    return element.protocols.indexOf('echo') >= 0; // Will send the message to clients that use "chat" as a sub protocol
 });
 ```
 
@@ -542,6 +549,14 @@ See Connection Interface `.cookies`.
 
 See Connection Interface `.headers`.
 
+`.host`
+
+See Connection Interface `.host`.
+
+`.ip`
+
+See Connection Interface `.ip`.
+
 `.langs`
 
 See Connection Interface `.langs`.
@@ -550,9 +565,17 @@ See Connection Interface `.langs`.
 
 The array of protocols of the WebSocket connection.
 
+`.query`
+
+The object that contains the queries from the handshake HTTP request.
+
 `.session`
 
 See Connection Interface `.session`.
+
+`.url`
+
+See Connection Interface `.url`.
 
 `.close()`
 
@@ -601,7 +624,7 @@ event: string
 
 data: string or buffer
 
-filter: function(3)
+filter: function(element, index, array)
 
 Same as the WebSocket host `.broadcast()` method, but is applied to the connections of this channel. Emits `broadcast` event with `event` and / or `data` as parameters.
 
@@ -610,7 +633,7 @@ Same as the WebSocket host `.broadcast()` method, but is applied to the connecti
 To have access to the simpleS client-side API it is necessary to add
 
 ```html
-<script src="/simples/client.js"></script>
+<script src="simples.js"></script>
 ```
 
 in the HTML code, this JavaScript file will provide a simple API for AJAX requests and WebSocket connections, which are described below.
@@ -623,20 +646,20 @@ url: string
 
 params: object
 
-method: string
+method: 'get' or 'post'
 
 `simples.ajax()` will return an object which will create an XMLHttpRequest to the provided url, will send the needed parameters using the methods GET (default) or POST. This object has 3 methods to attach listeners for error, progress and success events, which are named with the respective events. The AJAX request can also be aborted by the `.stop()` method.
 
 ```javascript
 var request = simples.ajax('/', {
-	user: 'me',
-	password: 'ok'
+    user: 'me',
+    password: 'ok'
 }, 'post').error(function (code, description) {
-	// Application logic
+    // Application logic
 }).progress(function () {
-	// Application logic
+    // Application logic
 }).success(function (response) {
-	// Application logic
+    // Application logic
 });
 
 // Somewhere else to stop the request
@@ -649,7 +672,7 @@ request.stop();
 
 host: string
 
-protocols: array
+protocols: array[strings]
 
 raw: boolean
 
@@ -657,7 +680,7 @@ raw: boolean
 
 ```javascript
 var socket = simples.ws('/', ['echo'], true).on('message', function (message) {
-	this.send('Hello World');
+    this.send('Hello World');
 });
 ```
 
@@ -694,7 +717,7 @@ Based on the third parameter in `simples.ws()` the communication with the server
 
 ```javascript
 socket.on('message', function (message) {
-	// Application logic
+    // Application logic
 });
 ```
 
@@ -702,7 +725,7 @@ socket.on('message', function (message) {
 
 ```javascript
 socket.on(event, function (data) {
-	// Application logic
+    // Application logic
 });
 ```
 
