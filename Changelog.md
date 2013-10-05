@@ -1,3 +1,28 @@
+## 0.4.8
+- Implemented static server behavior for serving index.html if present for subdirectories
+- Fixed 500 error for request to subdirectories when no callback is defined in `.serve()` method
+- Fixed new behavior for sending WebSocket protocol header for Google Chrome 30
+
+## 0.4.7
+- API clean up, removed `.open()`, `.close()` methods for HTTP and WS hosts
+- Added `.config()` method for WS host
+- Improved logger, added configurable stream
+- Renamed configuration names for HTTP and WS hosts (some changes may still be made here)
+- Fixed WebSocket parsing when receiving a bunch of frames
+- Other small bugfixes
+
+## 0.4.6
+- Fixed POST requests behavior
+- Made that `.host()` method will create or return an existing host or the main host
+- Documented `.route()` method as another way to create routes
+
+## 0.4.5
+- Added logger functionality
+- Improved WebSocket unmasking
+- Improved dynamic cache functionality
+- Fixed missing host header that could break down the server
+- Fixed error 404 routing
+
 ## 0.4.4
 - Added routes for PUT and DELETE http methods
 - Added `.status()` method for http connection
