@@ -1,3 +1,19 @@
+## 0.5.3
+- Fixed session data applying
+- Improved cache behavior
+- Improved internal session process
+- Improved cookies applying
+
+## 0.5.2
+- Fixed CORS content providing
+- Small internal structure impromevents
+
+## 0.5.1
+- Improved configuration for http host and ws host
+- Added session cookies protection
+- Added `connection.keep()`
+- Some internal fixes and improvements
+
 ## 0.5.0
 - Added callback to simples instance
 - Improved internal structure
@@ -133,7 +149,7 @@
 - Some good improvements
 
 ## 0.2.7
-- Fixed template engine connection bug 
+- Fixed template engine connection bug
 - Fixed POST data parser
 
 ## 0.2.6
