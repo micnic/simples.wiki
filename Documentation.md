@@ -212,25 +212,40 @@ config: object
 
 Change the configuration of the host. Possible attributes:
 
-`useCompression: boolean // true` - Switch the compression of the response content, default is true
+Compression configuration:
+```javascript
+compression: {
+    enabled: true, // Switch the compression of the response content, default is true
+    options: null // Set compression options, see more http://nodejs.org/api/zlib.html#zlib_options
+}
+```
 
-`requestLimit: number // 1048576` - Set the limit of the request body in bytes, default is 1MB.
+`limit: number // 1048576` - Set the limit of the request body in bytes, default is 1MB.
 
-`acceptedOrigins: array of strings // []` - Set the origins accepted by the host. By default, the server will accept requests only from the current host. To accept requests from any origin use `'*'`, if this parameter is used as the first parameter then all next origins are rejected. `'null'` is used for local file system origin. These limitations will work for `HTTP` `GET` and `POST` request and even for `WebSocket` requests. The current host should not be added in the list, it is accepted anyway.
+`origins: array of strings // []` - Set the origins accepted by the host. By default, the server will accept requests only from the current host. To accept requests from any origin use `'*'`, if this parameter is used as the first parameter then all next origins are rejected. `'null'` is used for local file system origin. These limitations will work for `HTTP` `GET` and `POST` request and even for `WebSocket` requests. The current host should not be added in the list, it is accepted anyway.
 ```javascript
 ['null', 'localhost', 'example.com'] // Will accept requests only from these 3 hosts
 
 ['*', 'example.com'] // Will accept requests from all hosts except 'example.com'
 ```
 
-`acceptedReferers: array of strings // []` - Set the referers that can use the static resources of the host. By default, the server will response to all referers. To accept all referers except some specific the first parameter should be `*`. The current host should not be added in the list, it is served anyway. The server will respond with error 404 to unacceptable referers.
+`referers: array of strings // []` - Set the referers that can use the static resources of the host. By default, the server will response to all referers. To accept all referers except some specific the first parameter should be `*`. The current host should not be added in the list, it is served anyway. The server will respond with error 404 to unacceptable referers.
 ```javascript
 ['*', 'example.com'] // will respond to all referers except 'example.com'
 
 ['example.com', 'test.com'] // Will respond only to these 2 referers
 ```
 
-`sessionTimeout: number // 3600` - Set the time to live of a session in seconds, default is 1 hour.
+Session options:
+```javascript
+session: {
+    enabled: false, // Switch session, default false
+    key: '_session', // Set the cookie name for session
+    hash: '_hash', // Set the cookie name for session hash
+    secret: '', // Set the secret string for preventing session cookies tampering
+    timeour: 3600 // Set the time to live of a session in seconds, default is 1 hour
+}
+```
 
 ### <a name="server-host-middleware"/> Middlewares
 
