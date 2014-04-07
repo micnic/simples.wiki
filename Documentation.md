@@ -220,6 +220,7 @@ Compression configuration:
 ```javascript
 compression: {
     enabled: true, // Activate the compression, by default the compression is enabled
+    filter: [], // Filter static files extensions that will be compressed, by default static files are not compressed, if the first element is `'*'` then all files are compressed except the next defined file extensions
     options: null, // Set compression options, see more on http://nodejs.org/api/zlib.html#zlib_options
     preferred: 'deflate' // Set the prefereed compression type, can be `deflate` or `gzip`, by default is `deflate`
 }
@@ -661,7 +662,7 @@ connection.lang(); // => undefined
 
 value: null or number
 
-Sets, gets or removes the content length of the response in bytes. Should be used before the `.write()` method. Should be used only once. If the `value` parameter is not defined then the value of the previously set content length is returned. If the `value` parameter is `null` then the `Content-Length` header is removed from the response. Note: Node.JS send data using in chunked encoding, setting the content length will disable chunked encoding.
+Sets, gets or removes the content length of the response in bytes. Should be used before the `.write()` method. Should be used only once. If the `value` parameter is not defined then the value of the previously set content length is returned. If the `value` parameter is `null` then the `Content-Length` header is removed from the response. Note: this method should be used only if the compression is disabled otherwise it may result in unexpected behavior, also Node.JS send data using in chunked encoding, setting the content length will disable chunked encoding.
 
 ```javascript
 connection.length(1024); // Set the 'Content-Length' header as '1024'
