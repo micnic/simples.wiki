@@ -662,7 +662,9 @@ connection.lang(); // => undefined
 
 value: null or number
 
-Sets, gets or removes the content length of the response in bytes. Should be used before the `.write()` method. Should be used only once. If the `value` parameter is not defined then the value of the previously set content length is returned. If the `value` parameter is `null` then the `Content-Length` header is removed from the response. Note: this method should be used only if the compression is disabled otherwise it may result in unexpected behavior, also Node.JS send data using in chunked encoding, setting the content length will disable chunked encoding.
+Sets, gets or removes the content length of the response in bytes. Should be used before the `.write()` method. Should be used only once. If the `value` parameter is not defined then the value of the previously set content length is returned. If the `value` parameter is `null` then the `Content-Length` header is removed from the response.
+
+*Note: this method should be used only if the compression is disabled otherwise it may result in unexpected behavior, also Node.JS send data using in chunked encoding, setting the content length will disable chunked encoding.*
 
 ```javascript
 connection.length(1024); // Set the 'Content-Length' header as '1024'
