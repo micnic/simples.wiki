@@ -220,7 +220,6 @@ Compression configuration:
 ```javascript
 compression: {
     enabled: true, // Activate the compression, by default the compression is enabled
-    filter: [], // Filter static files extensions that will be compressed, by default static files are not compressed, if the first element is `'*'` then all files are compressed except the next defined file extensions
     options: null, // Set compression options, see more on http://nodejs.org/api/zlib.html#zlib_options
     preferred: 'deflate' // Set the prefereed compression type, can be `deflate` or `gzip`, by default is `deflate`
 }
