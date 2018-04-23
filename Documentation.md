@@ -1,3 +1,5 @@
+# *This is the documentation for version 0.8.8, which will be soon obsolete, for version 0.9.0 documentation check the repository, it's still in progress*
+
 ## Table of Contents:
 
 ### [New simpleS Instance](#server)
